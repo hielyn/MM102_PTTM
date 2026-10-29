@@ -13,7 +13,32 @@ Dự án khai phá dữ liệu lớn đa nền tảng (Facebook, TikTok, YouTube
 Scrapy/Playwright/API → MongoDB/PySpark → Tiền xử lý → PhoBERT (cảm xúc) → BERTopic (chủ đề) → Bản đồ hành trình
 
 ## Cấu trúc thư mục
-configs/ (từ khóa, tham số) · data/{raw,interim,processed,labeled,external} · src/{scraping,preprocessing,storage,models,analysis,utils} · notebooks/ · models/ · outputs/ · docs/ · paper/
+MM102_PTTM/
+├── README.md
+├── WORKLOG.md              # nhật ký + việc sắp làm
+├── requirements.txt
+├── configs/                # keywords.yaml, config.yaml (đường dẫn, seed, tham số)
+├── data/
+│   ├── raw/                # facebook/ tiktok/ youtube/ threads/ (JSONL, không sửa)
+│   ├── interim/            # sau làm sạch, khử trùng lặp
+│   ├── processed/          # tập cuối cho mô hình
+│   ├── labeled/            # mẫu gán nhãn tay
+│   └── external/           # dữ liệu công khai (UIT-VSMEC...), từ điển slang
+├── src/
+│   ├── scraping/           # scrapy_spiders/, playwright_fb.py, youtube_api.py
+│   ├── preprocessing/      # clean.py, normalize.py (slang, ViT5), dedup.py
+│   ├── storage/            # mongo_loader.py, spark_jobs.py
+│   ├── models/             # train_phobert.py, predict.py, topic_bertopic.py
+│   ├── analysis/           # stage_mapping.py, timeline.py, cross_platform.py
+│   └── utils/
+├── notebooks/              # 01_eda, 02_sentiment, 03_topics, 04_journey
+├── models/                 # checkpoint PhoBERT (không commit lên git)
+├── outputs/
+│   ├── figures/            # biểu đồ, WordCloud
+│   ├── tables/
+│   └── topics/
+├── docs/                   # outline paper, ghi chú, trích dẫn
+└── paper/                  # bản thảo theo template mục II
 
 ## Tiến độ
 - [x] Bước 0: Cấu trúc thư mục, keywords.yaml
