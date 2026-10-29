@@ -1,0 +1,18 @@
+time_range: {start: "2025-10-01", end: "2026-10-29"}
+youtube:
+  videos_per_keyword: 50      # tối đa 50 mỗi trang tìm kiếm
+  max_comments_per_video: 2000
+keywords:
+  - phẫu thuật thẩm mỹ
+  - review nâng mũi
+  - review cắt mí
+  - hút mỡ bụng review
+  - độn cằm
+  - biến chứng phẫu thuật thẩm mỹ
+  - chi phí phẫu thuật thẩm mỹ
+  - chọn bác sĩ thẩm mỹ
+  - dao kéo
+  - tiêm filler
+  - thẩm mỹ viện hỏng
+  - phẫu thuật thẩm mỹ hàn quốc
+  - phẫu thuật thẩm mỹ thái lan

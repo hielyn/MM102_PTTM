@@ -1,0 +1,39 @@
+# MM102 – Khảo sát nhận thức, rào cản và thái độ của người dùng MXH Việt Nam đối với Phẫu thuật thẩm mỹ (PTTM)
+
+Dự án khai phá dữ liệu lớn đa nền tảng (Facebook, TikTok, YouTube, Threads).
+
+## Câu hỏi nghiên cứu
+- RQ1: Chủ đề/khía cạnh PTTM được thảo luận nhiều nhất?
+- RQ2: Phân bố thái độ, cảm xúc theo từng loại PTTM/dịch vụ?
+- RQ3: Yếu tố nào tác động mạnh nhất đến tâm lý người dùng?
+- RQ4: Hành trình ra quyết định PTTM gồm những giai đoạn nào?
+- RQ5: Vai trò và tương tác giữa các nền tảng trong từng giai đoạn?
+
+## Pipeline
+Scrapy/Playwright/API → MongoDB/PySpark → Tiền xử lý → PhoBERT (cảm xúc) → BERTopic (chủ đề) → Bản đồ hành trình
+
+## Cấu trúc thư mục
+configs/ (từ khóa, tham số) · data/{raw,interim,processed,labeled,external} · src/{scraping,preprocessing,storage,models,analysis,utils} · notebooks/ · models/ · outputs/ · docs/ · paper/
+
+## Tiến độ
+- [x] Bước 0: Cấu trúc thư mục, keywords.yaml
+- [x] Bước 1a: Thu thập YouTube – lượt chạy đầu xong, 13 từ khóa (script `src/scraping/youtube_api.py`)
+- [ ] Bước 1b: TikTok · Facebook · Threads
+- [ ] Bước 2: Lưu trữ MongoDB/PySpark
+- [ ] Bước 3: Tiền xử lý
+- [ ] Bước 4: Gán nhãn + fine-tune PhoBERT
+- [ ] Bước 5: BERTopic
+- [ ] Bước 6: Bản đồ hành trình
+- [ ] Bước 7: Timeline
+- [ ] Bước 8: Viết paper
+
+## Chạy thử
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export YT_API_KEY="..."   # không commit khóa
+python src/scraping/youtube_api.py
+```
+
+## Đạo đức dữ liệu
+Chỉ thu thập nội dung công khai; băm (hash) định danh tác giả; không công bố dữ liệu thô chứa thông tin cá nhân.
