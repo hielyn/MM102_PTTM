@@ -49,7 +49,8 @@ MM102_PTTM/
 ## Tiến độ
 - [x] Bước 0: Cấu trúc thư mục, keywords.yaml
 - [x] Bước 1a: Thu thập YouTube – lượt chạy đầu xong, 13 từ khóa (script `src/scraping/youtube_api.py`)
-- [ ] Bước 1b: TikTok · Facebook · Threads
+- [x] Bước 1b: Thu thập TikTok – 8.396 bình luận (script `src/scraping/tiktok_playwright.py`)
+- [ ] Bước 1c: Facebook · Threads
 - [ ] Bước 2: Lưu trữ MongoDB/PySpark
 - [ ] Bước 3: Tiền xử lý
 - [ ] Bước 4: Gán nhãn + fine-tune PhoBERT
@@ -62,6 +63,7 @@ MM102_PTTM/
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+playwright install chromium
 export YT_API_KEY="..."   # không commit khóa
 python src/scraping/youtube_api.py
 ```
