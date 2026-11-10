@@ -7,3 +7,5 @@ models/
 .ipynb_checkpoints/
 .DS_Store
 .tiktok_profile/
+.fb_profile/
+.threads_profile/

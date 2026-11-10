@@ -1,5 +1,22 @@
 # WORKLOG – MM102_PTTM
 
+## 2026-11-10
+**Đã làm**
+- Viết `facebook_playwright.py` (đọc URL từ `configs/fb_urls.txt`), chọn tay bài Facebook công khai, chạy xong
+- Viết `threads_playwright.py` và `src/utils/count_raw.py` (chưa chạy)
+
+**Số liệu Facebook**
+- 31 file bài viết, **437 bình luận** (trung bình ~14 bình luận/bài)
+- Không có trường thời gian và lượt thích (script chưa lấy được)
+
+**Vướng mắc**
+- (điền nếu có: bài 0 bình luận, yêu cầu xác minh, selector phải sửa)
+
+**Việc tiếp theo**
+1. Threads: lập `configs/threads_urls.txt` (15–30 bài), chạy `--n 1` rồi chạy đủ
+2. Chạy `python src/utils/count_raw.py`, điền số liệu YouTube, tỷ lệ api/dom của TikTok, tổng
+3. Bước 2: hợp nhất lược đồ + lưu MongoDB/PySpark
+
 ## 2026-11-06
 **Đã làm**
 - Rà soát và viết lại `src/scraping/tiktok_playwright.py`: thêm `open_comments` (mở + chờ khung bình luận), `scroll_comments` (cuộn đúng thẻ cuộn), `handle_blockers` (CAPTCHA/popup), dict `SEL`, dự phòng đọc DOM, ảnh debug
