@@ -19,8 +19,9 @@ configs/ (từ khóa, tham số) · data/{raw,interim,processed,labeled,external
 - [x] Bước 0: Cấu trúc thư mục, keywords.yaml
 - [x] Bước 1a: Thu thập YouTube – lượt chạy đầu xong, 13 từ khóa (script `src/scraping/youtube_api.py`)
 - [x] Bước 1b: Thu thập TikTok – 8.396 bình luận (script `src/scraping/tiktok_playwright.py`)
-- [~] Bước 1c: Facebook xong (31 bài, 437 bình luận, mẫu URL thủ công) · Threads: chờ chạy
-- [ ] Bước 2: Lưu trữ MongoDB/PySpark
+- [x] Bước 1c: Facebook (1.154) · Threads (1.212) – mẫu URL thủ công
+- [x] Bước 1: THU THẬP XONG – 20.578 bình luận (YouTube 9.816 · TikTok 8.396 · Threads 1.212 · Facebook 1.154)
+- [~] Bước 2: Hợp nhất lược đồ (`merge_raw.py`) + lưu MongoDB tùy chọn (`mongo_loader.py`)
 - [ ] Bước 3: Tiền xử lý
 - [ ] Bước 4: Gán nhãn + fine-tune PhoBERT
 - [ ] Bước 5: BERTopic
