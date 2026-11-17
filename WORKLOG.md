@@ -1,12 +1,41 @@
 # WORKLOG – MM102_PTTM
 
+## 2026-11-18
+**Đã làm**
+- Sửa lỗi `max_scrolls` của Threads (đọc từ yaml thành chuỗi → dùng `int(cfg["max_scrolls"])`), chạy xong Threads
+- Chạy `count_raw.py`: **CHỐT THU THẬP – Bước 1 hoàn tất**
+- Viết `src/storage/merge_raw.py` (hợp nhất lược đồ) và `mongo_loader.py` (tùy chọn)
+
+**Số liệu thu thập (count_raw.py)**
+| Nền tảng | File | Bình luận | Ghi chú |
+|---|---|---|---|
+| YouTube | 177 | 9.816 | 13 từ khóa |
+| TikTok | 83 | 8.396 | 100% từ API (không dùng DOM); 6 từ khóa |
+| Threads | 62 | 1.212 | mẫu URL thủ công |
+| Facebook | 58 | 1.154 | mẫu URL thủ công; không có thời gian/likes |
+| **TỔNG** | 380 | **20.578** | |
+
+**Quan sát**
+- YouTube: chỉ 177 video có bình luận lấy được trên 650 video tìm thấy (nhiều video tắt bình luận/trùng giữa các từ khóa)
+- Từ khóa YouTube lệch nhiều: "độn cằm" 16, "biến chứng phẫu thuật thẩm mỹ" 64, "review nâng mũi" 73 so với "phẫu thuật thẩm mỹ" 2.691. Cột `keyword` là từ khóa tìm thấy video **đầu tiên** (video trùng bị bỏ qua) → không dùng làm tỷ lệ chủ đề; chủ đề sẽ lấy từ BERTopic
+- Số "84" của TikTok trước đó gồm cả thư mục `_debug`; số file đúng là 83
+
+**Vướng mắc**
+- Không có
+
+**Việc tiếp theo**
+1. Chạy `python src/storage/merge_raw.py`, ghi lại bảng thống kê (trùng nội dung %, độ dài median, khoảng thời gian)
+2. (Tùy chọn) cài MongoDB và chạy `src/storage/mongo_loader.py`
+3. Bước 3: tiền xử lý (làm sạch, lọc spam, chuẩn hóa slang, tách từ)
+
 ## 2026-11-10
 **Đã làm**
 - Viết `facebook_playwright.py` (đọc URL từ `configs/fb_urls.txt`), chọn tay bài Facebook công khai, chạy xong
 - Viết `threads_playwright.py` và `src/utils/count_raw.py` (chưa chạy)
 
 **Số liệu Facebook**
-- 31 file bài viết, **437 bình luận** (trung bình ~14 bình luận/bài)
+- **1.154 bình luận** sau lượt chạy lại (lượt đầu: 31 file, 437 bình luận)
+- Số file bài viết hiện tại: **(điền)** – lấy bằng `ls data/raw/facebook/*.jsonl | wc -l`
 - Không có trường thời gian và lượt thích (script chưa lấy được)
 
 **Vướng mắc**
