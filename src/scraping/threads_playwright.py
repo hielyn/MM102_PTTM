@@ -29,7 +29,7 @@ def scrape_post(page, url):
     if (OUT / f"{pid}.jsonl").exists(): return 0, "skip"
     page.goto(url, wait_until="domcontentloaded"); nap(4, 6)
     still = 0
-    for _ in range(cfg["max_scrolls"]):
+    for _ in range(int(cfg["max_scrolls"])):
         before = page.locator(SEL_ITEM).count()
         page.mouse.wheel(0, 2500); nap(1.5, 3)
         still = still + 1 if page.locator(SEL_ITEM).count() == before else 0

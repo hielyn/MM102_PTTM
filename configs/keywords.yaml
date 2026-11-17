@@ -33,4 +33,4 @@ facebook:
   max_clicks: 20   
 
 threads:
-  max_scrolls: 15s  
+  max_scrolls: 15  
