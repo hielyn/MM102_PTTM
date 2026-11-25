@@ -110,6 +110,8 @@ def scrape_video(page, url, kw):
             for r in rows.values(): f.write(json.dumps(r, ensure_ascii=False) + "\n")
     return len(rows), ("ok" if rows else ("0 cmt" if opened else "không mở được khung"))
 
+# takenote
+
 def main(n_kw):
     with sync_playwright() as p:
         ctx = p.chromium.launch_persistent_context(str(PROFILE), headless=False,
