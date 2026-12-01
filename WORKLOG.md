@@ -1,5 +1,63 @@
 # WORKLOG – MM102_PTTM
 
+## 2026-11-20 – Hoàn tất Bước 3, bắt đầu Bước 4
+**Kết quả clean.py (phễu lọc)**
+| Nền tảng | Tổng | Không-VN | Spam | Thẻ profile | <3 từ | Video lạc đề | Trùng | **Giữ** |
+|---|---|---|---|---|---|---|---|---|
+| Facebook | 1.154 | – | – | – | – | – | – | 1.009 (suy ra) |
+| Threads | 1.212 | 150 | 62 | 325 | 35 | 0 | 103 | 794 |
+| TikTok | 8.367 | 1.401 | 32 | 0 | 1.595 | 0 | 921 | 6.480 |
+| YouTube | 9.797 | 1.372 | 81 | 0 | 1.495 | 1.175 | 1.103 | 6.901 |
+| **Tổng** | 20.530 | | | | | | | **15.184 (74%)** |
+- Không dấu trong tập giữ: 1,0% (xử lý đơn giản: loại khỏi mẫu gán nhãn); có thời gian: 93% (phần thiếu chủ yếu là Facebook)
+- Threads: 325 thẻ profile (27%) bị loại; ngày đăng được khôi phục từ văn bản
+- Cột Facebook trong bảng in bị cắt khi chép → điền lại nếu cần (dòng đầu của bảng)
+
+**Việc tiếp theo (Bước 4: gán nhãn + PhoBERT)**
+1. Xem `outputs/tables/yt_titles_dropped.csv` (1.175 bình luận video lạc đề) xem có loại nhầm không
+2. Chạy `src/models/make_label_sample.py` → `data/labeled/label_A.csv` (1.600) và `label_B.csv` (300 trùng)
+3. Đọc `docs/label_guidelines.md`, gán nhãn (A: 1.600, B: 300 độc lập), tính Cohen's kappa
+4. Fine-tune PhoBERT
+
+## 2026-11-19 (tiếp) – Kiểm tra mẫu và Bước 3
+**Phát hiện từ peek.py**
+- Threads: lẫn **thẻ giới thiệu tài khoản** ("... 5.180 người theo dõi", lặp 24 lần), tiếng Ukraina/Indonesia/Trung; ngày `dd/mm/yyyy` dính đầu bình luận; chữ "Dịch" + số like/reply dính cuối → **lấy lại được ngày của Threads từ chính văn bản**
+- Facebook: nhiều bình luận **không dấu** ("Lam dep cung hen xui..."), nhiều bình luận 1 ký tự (".", "...")
+- TikTok/YouTube: nhiều bình luận chỉ có emoji ("🥰🥰🥰" lặp 97 lần), @mention, spam "check inb"
+- YouTube: có video **lạc đề** (hỏi tên truyện, game) do từ khóa chung như "dao kéo"
+
+**Đã làm**
+- `merge_raw.py`: thêm cột `post_title` (tiêu đề video YouTube) → cần chạy lại
+- Viết `src/preprocessing/clean.py`: dọn rác Threads, bỏ URL/@mention/emoji (lưu `emoji_n`), gộp chữ lặp, nhận diện tiếng Việt/không dấu, lọc spam, lọc video lạc đề theo tiêu đề, loại trùng, ngưỡng ≥3 từ
+
+**Việc tiếp theo**
+1. Chạy lại `merge_raw.py` rồi `clean.py`; ghi lại bảng phễu lọc (số bị loại từng lý do, tỷ lệ giữ, % không dấu)
+2. Mở `outputs/tables/yt_titles_dropped.csv`, xem tiêu đề bị loại có đúng không, bổ sung `TERMS` nếu loại nhầm
+3. Quyết định xử lý bình luận không dấu (khôi phục dấu bằng mô hình hoặc loại khỏi tập huấn luyện)
+
+## 2026-11-19
+**Đã làm**
+- Chạy `merge_raw.py` thành công (Bước 2a xong): đọc 20.578 dòng → giữ **20.530** (bỏ 48 dòng trùng uid/rỗng)
+- Viết `src/utils/peek.py` để xem mẫu và nội dung lặp nhiều nhất
+
+**Thống kê hợp nhất** (`data/interim/all_comments.jsonl`)
+| Nền tảng | Bình luận | Bài/video | Trùng nội dung | Độ dài median | Có thời gian | Khoảng thời gian |
+|---|---|---|---|---|---|---|
+| Facebook | 1.154 | 58 | 2,9% | 43,5 | 0% | – |
+| Threads | 1.212 | 62 | 15,7% | 80 | 0% | – |
+| TikTok | 8.367 | 83 | 9,0% | 27 | 100% | 2023-01-27 → 2026-11-05 |
+| YouTube | 9.797 | 177 | 11,2% | 40 | 100% | 2025-10-03 → 2026-10-29 |
+
+**Vấn đề cần xử lý**
+- Threads không có trường thời gian (selector `time` không khớp) → Timeline chỉ dùng YouTube + TikTok, hoặc sửa selector
+- Threads trùng nội dung 15,7% và median 80 ký tự: cần xem mẫu bằng `peek.py` xem có lẫn chữ giao diện (Dịch, Thích...) không
+- TikTok có bình luận từ 2023, YouTube từ 10/2025 → khi làm Timeline cần thống nhất khoảng thời gian
+
+**Việc tiếp theo**
+1. Chạy `python src/utils/peek.py`, kiểm tra Threads/Facebook có chữ giao diện hoặc spam lặp
+2. (Tùy chọn) MongoDB `mongo_loader.py`
+3. Bước 3: tiền xử lý
+
 ## 2026-11-18
 **Đã làm**
 - Sửa lỗi `max_scrolls` của Threads (đọc từ yaml thành chuỗi → dùng `int(cfg["max_scrolls"])`), chạy xong Threads
